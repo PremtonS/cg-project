@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://do17rrtxkrjyu"]
+
+[ext_resource type="Script" uid="uid://cgf04sogk0te0" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://bnbuck0xylbiq" path="res://Idle.fbx" id="2_q13i1"]
+[ext_resource type="Shader" uid="uid://dmnw3cek0jqax" path="res://shader/toon.gdshader" id="3_7ahtn"]
+[ext_resource type="Animation" uid="uid://dtj2u37li2heq" path="res://punchanim/Back Flip to Uppercut.anim" id="3_pylmc"]
+[ext_resource type="Animation" uid="uid://bd2kwwcfkd02g" path="res://punchanim/Backflip.anim" id="4_5tmop"]
+[ext_resource type="Animation" uid="uid://v2jwt4ybelha" path="res://punchanim/Boxing.anim" id="4_pbfsw"]
+[ext_resource type="Animation" uid="uid://dim7psgg5ld4x" path="res://punchanim/Cross Punch.anim" id="5_5tmop"]
+[ext_resource type="Animation" uid="uid://bm2dajycbawas" path="res://punchanim/Elbow Punching.anim" id="6_7ahtn"]
+[ext_resource type="Animation" uid="uid://dq727nkd4cdn4" path="res://punchanim/Flying Kick.anim" id="7_7lmhl"]
+[ext_resource type="Animation" uid="uid://52yd7rmyc7p1" path="res://punchanim/Jump Kick.anim" id="8_dx0e4"]
+[ext_resource type="Animation" uid="uid://5n2e4koj2xnc" path="res://punchanim/Jump.anim" id="9_7ahtn"]
+[ext_resource type="Animation" uid="uid://sgkgk6ghe3kr" path="res://punchanim/Kicking.anim" id="9_jm5j8"]
+[ext_resource type="Animation" uid="uid://b1kddxg1er4ey" path="res://punchanim/Knocked Out.anim" id="10_7hik5"]
+[ext_resource type="Animation" uid="uid://b3wksckui4dx2" path="res://punchanim/Leg Sweep.anim" id="11_qtqh7"]
+[ext_resource type="Animation" uid="uid://5ctx5a6573uj" path="res://punchanim/Punching.anim" id="12_2wuci"]
+[ext_resource type="Animation" uid="uid://m7rgngqo3ha2" path="res://punchanim/Punching Hook.anim" id="13_iruf7"]
+[ext_resource type="Animation" uid="uid://rlvj781n8044" path="res://punchanim/Punching Left.anim" id="14_j5n4i"]
+[ext_resource type="Animation" uid="uid://b8w5l2xk5hmm" path="res://punchanim/Roundhouse Kick.anim" id="15_634y6"]
+[ext_resource type="Animation" uid="uid://4gsmia8jyoef" path="res://punchanim/Spin kick.anim" id="16_efrwb"]
+[ext_resource type="Animation" uid="uid://dvxavryap67d5" path="res://punchanim/Uppercut Jab.anim" id="17_hiqhm"]
+[ext_resource type="Animation" uid="uid://mimpnueqfvxj" path="res://punchanim/walk.anim" id="18_tkwlq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pbfsw"]
+render_priority = 0
+shader = ExtResource("3_7ahtn")
+shader_parameter/use_shadows = true
+shader_parameter/use_specular_highlight = true
+shader_parameter/use_rim_light = true
+shader_parameter/use_rim_light_2 = true
+shader_parameter/light_direction = Vector3(-0.14, 0.42, 0.897)
+shader_parameter/shadow_tint_color = Color(0.08235294, 0.3647059, 0.7607843, 1)
+shader_parameter/shadow_multiply_factor = 0.798
+shader_parameter/shadow_size = 0.0
+shader_parameter/specular_highlight_size = 0.995
+shader_parameter/specular_highlight_color = Color(0.08334913, 0.36319783, 0.7611205, 1)
+shader_parameter/rim_light_size = 0.74
+shader_parameter/rim_light_color = Color(0.08235294, 0.3647059, 0.7607843, 1)
+shader_parameter/rim_light_size_2 = 0.85
+shader_parameter/rim_light_color_2 = Color(0.08235294, 0.3647059, 0.7607843, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iifgy"]
+render_priority = 0
+shader = ExtResource("3_7ahtn")
+shader_parameter/use_shadows = true
+shader_parameter/use_specular_highlight = true
+shader_parameter/use_rim_light = true
+shader_parameter/use_rim_light_2 = true
+shader_parameter/light_direction = Vector3(-0.14, 0.42, 0.897)
+shader_parameter/shadow_tint_color = Color(0.08235294, 0.3647059, 0.7607843, 1)
+shader_parameter/shadow_multiply_factor = 0.798
+shader_parameter/shadow_size = 0.0
+shader_parameter/specular_highlight_size = 0.995
+shader_parameter/specular_highlight_color = Color(0.08235294, 0.3647059, 0.7607843, 1)
+shader_parameter/rim_light_size = 0.74
+shader_parameter/rim_light_color = Color(0.08235294, 0.3647059, 0.7607843, 1)
+shader_parameter/rim_light_size_2 = 0.85
+shader_parameter/rim_light_color_2 = Color(0.08235294, 0.3647059, 0.7607843, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q13i1"]
+_data = {
+&"Back Flip to Uppercut": ExtResource("3_pylmc"),
+&"Backflip": ExtResource("4_5tmop"),
+&"Boxing": ExtResource("4_pbfsw"),
+&"Cross Punch": ExtResource("5_5tmop"),
+&"Elbow Punching": ExtResource("6_7ahtn"),
+&"Flying Kick": ExtResource("7_7lmhl"),
+&"Jump": ExtResource("9_7ahtn"),
+&"Jump Kick": ExtResource("8_dx0e4"),
+&"Kicking": ExtResource("9_jm5j8"),
+&"Knocked Out": ExtResource("10_7hik5"),
+&"Leg Sweep": ExtResource("11_qtqh7"),
+&"Punching": ExtResource("12_2wuci"),
+&"Punching Hook": ExtResource("13_iruf7"),
+&"Punching Left": ExtResource("14_j5n4i"),
+&"Roundhouse Kick": ExtResource("15_634y6"),
+&"Spin kick": ExtResource("16_efrwb"),
+&"Uppercut Jab": ExtResource("17_hiqhm"),
+&"walk": ExtResource("18_tkwlq")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x64s6"]
+size = Vector3(1, 2, 2.0594482)
+
+[node name="Player" type="CharacterBody3D" unique_id=813346558]
+collision_layer = 4
+axis_lock_linear_z = true
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=80847617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19419664, 0.8379973, -0.4155705)
+shape = SubResource("CapsuleShape3D_i3pqv")
+
+[node name="Model" parent="." unique_id=519398784 instance=ExtResource("2_q13i1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15178373, -0.17112756, -0.282172)
+
+[node name="Skeleton3D" parent="Model" index="0" unique_id=154814514]
+bones/2/position = Vector3(0, 0.11731978, 2.7755576e-17)
+bones/2/rotation = Quaternion(0.00019609246, 9.4026745e-17, -9.3160725e-06, 1)
+bones/3/position = Vector3(1.931492e-13, 0.13458836, 6.3143935e-15)
+bones/4/rotation = Quaternion(0.0028277058, -6.3108872e-30, 6.810828e-28, 0.999996)
+bones/5/rotation = Quaternion(0, 0, 0, 1)
+bones/8/position = Vector3(7.632783e-17, 0.12922287, 4.440892e-16)
+bones/8/rotation = Quaternion(-0.010451819, -0.0010627186, 0.10115047, 0.99481565)
+bones/8/scale = Vector3(1, 0.99999994, 1)
+bones/9/position = Vector3(1.3859948e-07, 0.2740468, -4.440892e-16)
+bones/10/position = Vector3(1.1425444e-08, 0.27614462, 2.3361073e-09)
+bones/11/position = Vector3(-0.03002973, 0.037888106, 0.02167149)
+bones/11/scale = Vector3(0.99999994, 0.99999994, 1)
+bones/12/position = Vector3(5.7245875e-17, 0.047449704, 1.110223e-15)
+bones/13/position = Vector3(-5.946632e-15, 0.043821286, 5.0848215e-14)
+bones/13/rotation = Quaternion(-0.12406188, 0.0981881, 0.2397293, 0.95786095)
+bones/15/position = Vector3(-0.028220378, 0.12266619, 0.0023182519)
+bones/15/rotation = Quaternion(5.5679504e-07, -3.0752818e-09, 4.8707648e-06, 1)
+bones/16/position = Vector3(0, 0.038919676, 5.491163e-13)
+bones/16/rotation = Quaternion(-5.4471474e-22, 0, -6.2143204e-06, 1)
+bones/17/position = Vector3(4.0712572e-13, 0.03415161, -1.5618618e-12)
+bones/17/rotation = Quaternion(0.26229677, -2.1965714e-07, -0.026879365, 0.96461284)
+bones/19/position = Vector3(-1.18843445e-07, 0.12775528, -1.0320899e-08)
+bones/20/position = Vector3(3.1238623e-12, 0.03613968, 0)
+bones/21/position = Vector3(2.8508796e-07, 0.034597624, -2.4424907e-15)
+bones/21/rotation = Quaternion(0.28827763, -1.9702344e-07, -0.02954188, 0.9570911)
+bones/23/position = Vector3(0.022166368, 0.121470094, -9.996238e-05)
+bones/24/position = Vector3(-5.551115e-17, 0.036011886, 5.186962e-13)
+bones/25/position = Vector3(-7.119305e-15, 0.03307312, -6.461498e-13)
+bones/25/rotation = Quaternion(0.24801774, -1.548e-07, -0.025416065, 0.96842206)
+bones/27/position = Vector3(0.04725837, 0.10908192, 0.0022613215)
+bones/27/rotation = Quaternion(2.8521122e-06, -3.0577734e-09, 0.0001410514, 1)
+bones/28/position = Vector3(-9.7144515e-17, 0.04136657, 1.9984014e-14)
+bones/28/rotation = Quaternion(-5.954488e-06, 2.1905608e-09, -0.000367884, 0.99999994)
+bones/29/position = Vector3(4.385381e-15, 0.025948344, -8.21565e-15)
+bones/29/rotation = Quaternion(3.6591703e-06, 8.409115e-10, 0.00022980936, 1)
+bones/32/position = Vector3(2.7755576e-17, 0.12922287, -1.110223e-15)
+bones/33/position = Vector3(4.1642474e-11, 0.2740468, 0)
+bones/34/position = Vector3(1.2838647e-07, 0.27614462, 1.54924e-07)
+bones/35/position = Vector3(0.030029746, 0.037888087, 0.02167149)
+bones/35/rotation = Quaternion(0.251895, 0.05946428, -0.22192349, 0.94008666)
+bones/35/scale = Vector3(1, 1, 1)
+bones/36/position = Vector3(-1.2143064e-17, 0.047449704, -8.881784e-16)
+bones/37/position = Vector3(-1.9498292e-15, 0.043821353, -4.0634163e-14)
+bones/37/rotation = Quaternion(-0.06786597, 0.0004857437, -0.21429972, 0.9744073)
+bones/39/position = Vector3(0.028220424, 0.12266617, 0.0023182519)
+bones/39/rotation = Quaternion(5.567923e-07, -7.2243385e-09, -4.7439244e-06, 1)
+bones/40/position = Vector3(-6.938894e-18, 0.038919676, 5.1691984e-13)
+bones/40/rotation = Quaternion(-6.7762636e-21, -4.014722e-17, 6.026272e-06, 1)
+bones/41/position = Vector3(-1.2821384e-07, 0.03415161, 1.3322676e-15)
+bones/41/rotation = Quaternion(0.29881033, 2.2057606e-07, 0.02434183, 0.95400214)
+bones/43/position = Vector3(1.6630214e-07, 0.12775528, -1.0320896e-08)
+bones/44/position = Vector3(-2.657763e-12, 0.03613968, 0)
+bones/45/position = Vector3(-2.9421733e-07, 0.034597624, 5.9952043e-15)
+bones/45/rotation = Quaternion(0.46130997, 3.3634748e-07, 0.03757943, 0.88644296)
+bones/47/position = Vector3(-0.022166323, 0.12147003, -9.996238e-05)
+bones/48/position = Vector3(-2.7755576e-17, 0.036011964, 4.718448e-13)
+bones/48/rotation = Quaternion(-8.542154e-22, 0, 8.071083e-06, 1)
+bones/49/position = Vector3(-6.054879e-14, 0.03307312, -7.660539e-13)
+bones/49/rotation = Quaternion(0.37440014, 2.516087e-07, 0.030499661, 0.9267655)
+bones/51/position = Vector3(-0.047258332, 0.10908195, 0.0022613215)
+bones/52/position = Vector3(-1.3877788e-17, 0.041366503, 8.0269125e-13)
+bones/52/rotation = Quaternion(-2.0940528e-21, 0, 1.0394375e-05, 1)
+bones/53/position = Vector3(-3.9496184e-14, 0.02594841, -2.533529e-13)
+bones/53/rotation = Quaternion(1.0671668e-21, 0, -1.0428465e-05, 1)
+bones/56/position = Vector3(-5.689893e-16, 0.40599436, 1.1657342e-15)
+bones/57/position = Vector3(-5.551115e-17, 0.42099026, 2.220446e-16)
+bones/58/position = Vector3(-6.938894e-17, 0.1572156, -1.6653345e-16)
+bones/58/rotation = Quaternion(0.22769207, -0.03252147, -0.015365593, 0.9730687)
+bones/61/position = Vector3(9.7144515e-17, 0.4059944, 2.6714742e-16)
+bones/62/position = Vector3(-2.9143354e-16, 0.42099023, -6.2450045e-16)
+bones/63/position = Vector3(1.3877788e-17, 0.1572156, 1.3877788e-17)
+
+[node name="Alpha_Surface" parent="Model/Skeleton3D" index="0" unique_id=13480323]
+surface_material_override/0 = SubResource("ShaderMaterial_pbfsw")
+
+[node name="Alpha_Joints" parent="Model/Skeleton3D" index="1" unique_id=2074634246]
+surface_material_override/0 = SubResource("ShaderMaterial_iifgy")
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=949200374]
+libraries/punchanim = SubResource("AnimationLibrary_q13i1")
+
+[node name="Hitbox" type="Area3D" parent="Model" unique_id=690369508]
+collision_mask = 2
+
+[node name="CollisionShapeHitbox" type="CollisionShape3D" parent="Model/Hitbox" unique_id=1965776060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8759675, 0.8424475)
+shape = SubResource("BoxShape3D_x64s6")
+
+[editable path="Model"]

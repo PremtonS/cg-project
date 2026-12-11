@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dejw4rf6gkgju"]
+
+[ext_resource type="Script" uid="uid://bvgg47ytdr87g" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://do17rrtxkrjyu" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://deqxfxi6brkha" path="res://enemy.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://nvb5s8gym66p" path="res://hud.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://b18axbyqysvnb" path="res://camera_3d.gd" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://pbsdsjbi0hjj" path="res://hit_spark.tscn" id="6_7mycd"]
+
+[sub_resource type="Environment" id="Environment_7ahtn"]
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.1
+glow_hdr_threshold = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_64ctp"]
+size = Vector3(50, 0, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37p78"]
+size = Vector3(50, 0, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8sq4i"]
+size = Vector3(1, 10, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_640wx"]
+size = Vector3(1, 10, 50)
+
+[node name="Main" type="Node3D" unique_id=366133214]
+script = ExtResource("1_ig7tw")
+enemy_scene = ExtResource("2_lquwl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1090618881]
+environment = SubResource("Environment_7ahtn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1852888382]
+
+[node name="Stage" type="Node3D" parent="." unique_id=1980414851]
+
+[node name="Floor" type="StaticBody3D" parent="Stage" unique_id=2115636036]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stage/Floor" unique_id=1676822148]
+mesh = SubResource("BoxMesh_64ctp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Floor" unique_id=336136744]
+shape = SubResource("BoxShape3D_37p78")
+
+[node name="Leftwall" type="StaticBody3D" parent="Stage" unique_id=737043385]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Leftwall" unique_id=559909425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 5, 0)
+shape = SubResource("BoxShape3D_8sq4i")
+
+[node name="Rightwall" type="StaticBody3D" parent="Stage" unique_id=226086096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.02985)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stage/Rightwall" unique_id=1333700075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 5, -10)
+shape = SubResource("BoxShape3D_640wx")
+
+[node name="Backdrop" type="Node3D" parent="Stage" unique_id=167081270]
+
+[node name="Player" parent="." unique_id=813346558 instance=ExtResource("2_h2yge")]
+
+[node name="spawntimer" type="Timer" parent="." unique_id=1583614100]
+wait_time = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=674140179]
+script = ExtResource("3_lquwl")
+
+[node name="HUD" parent="." unique_id=2004569071 instance=ExtResource("3_1bvp3")]
+
+[node name="hit_sparks" parent="." unique_id=787930351 instance=ExtResource("6_7mycd")]
